@@ -1,0 +1,4 @@
+.idea/
+__pycache__/
+.pytest_cache/
+Sizing_ROI_Calculator_Prompt.pdf
