@@ -1,3 +1,4 @@
+
 def upfront_cost(number_of_robots, robot_unit_cost, workstations_needed, workstation_cost, integration_cost):
     initial_cost = (number_of_robots * robot_unit_cost) + (workstations_needed * workstation_cost) + integration_cost
 
