@@ -3,6 +3,7 @@ from sizing.goods_to_person import (required_peak_totes, required_peak_units,
                                     workstations_required, robot_fleet_size)
 from sizing.finance import (upfront_cost, annual_savings, payback_period, roi)
 
+st.set_page_config(layout="wide")
 st.title("Warehouse Automation Sizing & ROI Calculator")
 st.info("Default values describe an illustrative example site. They are not customer data, a quote or vendor "
         "specifications. Replace them with your site's numbers.")
@@ -86,30 +87,36 @@ return_on_investment = roi(
 )
 
 # ---------------- Results ----------------
+
 st.header("Results")
 
 st.subheader("Sizing")
-st.write("Peak totes per hour:", peak_totes_per_hour)
-st.write("Peak units per hour:", peak_units_per_hour)
-st.write("Workstations required:", workstations)
-st.write("Robots required:", number_of_robots)
+one, two, three, four = st.columns(4)
+one.metric("Peak totes per hour", f"{peak_totes_per_hour:,.0f}")
+two.metric("Peak units per hour", f"{peak_units_per_hour:,.0f}")
+three.metric("Workstations required", f"{workstations:,.0f}")
+four.metric("Robots required", f"{number_of_robots:,.0f}")
+
 
 st.subheader("Finance")
-st.write("Upfront cost ($):", initial_cost)
-st.write("Annual savings ($/yr):", savings_per_year)
+one, two = st.columns(2)
+one.metric("Upfront cost", f"${initial_cost:,.0f}")
+two.metric("Annual savings ($/yr)", f"${savings_per_year:,.0f}")
 
+one, two = st.columns(2)
 if payback is None:
     st.warning("No payback at these inputs: annual labor savings are zero or negative, "
                "so the system never earns back its cost. Check current pickers, wage, "
                "and operators per workstation.")
 else:
-    st.write("Payback period (years):", payback)
+    one.metric("Payback period (years)",f"{payback:,.2f}")
 
 if return_on_investment is None:
     st.warning("ROI can't be calculated: the upfront cost is $0. Check the robot, workstation and "
                "integration costs and the order volume.")
 else:
-    st.write("ROI (%):", return_on_investment)
+    two.metric("ROI", f"{return_on_investment:,.2f}%")
+
 
 # ---------------- Inputs used (for screenshots / sharing) ----------------
 with st.expander("Inputs used"):
