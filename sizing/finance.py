@@ -26,6 +26,9 @@ def payback_period(initial_cost, savings_per_year):
 
 
 def roi(roi_years, savings_per_year, initial_cost):
+    if initial_cost <= 0:
+        return None
+
     return_on_investment = ((roi_years * savings_per_year) - initial_cost) * 100 / initial_cost
 
     return return_on_investment

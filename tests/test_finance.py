@@ -27,3 +27,6 @@ def test_payback_period_negative_savings():
 
 def test_roi():
     assert roi(3, 2150400, 3160000) == approx(104.2, abs=0.1)
+
+def test_roi_zero_initial_cost():
+    assert roi(3, 2150400, 0) is None

@@ -70,7 +70,7 @@ st.write("number of robots required is", number_of_robots)
 robot_unit_cost = st.number_input("robot unit cost", min_value=0, value=40000, step=100)
 st.write("robot unit cost is", robot_unit_cost, "$")
 
-workstation_cost= st.number_input("workstation unit cost", min_value=0, value=60000, step=100)
+workstation_cost = st.number_input("workstation unit cost", min_value=0, value=60000, step=100)
 st.write("workstation unit cost is", workstation_cost, "$")
 
 integration_cost = st.number_input("integration cost", min_value=0, value=500000, step=1000)
@@ -82,7 +82,7 @@ st.write("current manual pickers is", current_manual_pickers)
 operators_per_workstation = st.number_input("operator per workstation", min_value=1, value=1, step=1)
 st.write("operator per workstation is", operators_per_workstation)
 
-operating_days_per_year = st.number_input("operating days per year", min_value=1,max_value=365, value=300, step=1)
+operating_days_per_year = st.number_input("operating days per year", min_value=1, max_value=365, value=300, step=1)
 st.write("operating days per year is", operating_days_per_year)
 
 fully_loaded_hourly_wage = st.number_input("fully loaded hourly wage", min_value=0.0, value=28.0, step=0.10)
@@ -90,7 +90,6 @@ st.write("fully loaded hourly wage is", fully_loaded_hourly_wage, "$/hr")
 
 roi_years = st.number_input("roi years", min_value=0.25, value=3.0, step=0.25)
 st.write("roi years is", roi_years)
-
 
 initial_cost = upfront_cost(
     number_of_robots=number_of_robots,
@@ -113,11 +112,20 @@ savings_per_year = annual_savings(
 st.write("annual savings is", savings_per_year, "$")
 
 payback = payback_period(initial_cost=initial_cost, savings_per_year=savings_per_year)
-st.write("payback period (years) is", payback)
+if payback is None:
+    st.warning("No payback at these inputs: annual labor savings are zero or negative, "
+               "so the system never earns back its cost. Check current pickers, wage, "
+               "and operators per workstation.")
+else:
+    st.write("payback period is", payback, "(years)")
 
 return_on_investment = roi(
     roi_years=roi_years,
     savings_per_year=savings_per_year,
     initial_cost=initial_cost,
 )
-st.write("ROI is", return_on_investment, "(%)")
+if return_on_investment is None:
+    st.warning("ROI can't be calculated: the upfront cost is $0. Check the robot, workstation and "
+               "integration costs and the order volume.")
+else:
+    st.write("ROI is", return_on_investment, "(%)")
